@@ -354,6 +354,39 @@ main.container {
 #product-canvas .pattern-watermark {
   opacity: .3;
 }
+#product-canvas .product-link {
+  fill: none;
+  stroke: #eee;
+  stroke-width: 1.5px;
+  stroke-linecap: round;
+  opacity: 0;
+  transition: opacity .3s;
+  pointer-events: none;
+}
+#product-canvas .product-link.link-primary {
+  opacity: 1;
+}
+#product-canvas .product-link.link-secondary {
+  opacity: .5;
+}
+#product-canvas .product-link.link-accompanies {
+  stroke-dasharray: 4 4;
+}
+#product-canvas .product-link.link-extends {
+  stroke-width: 3.5px;
+}
+#product-canvas .product-link.capped {
+  display: none;
+}
+#product-canvas .link-arrowhead {
+  fill: #eee;
+}
+[data-theme="dark"] #product-canvas .product-link {
+  stroke: $dark;
+}
+[data-theme="dark"] #product-canvas .link-arrowhead {
+  fill: $dark;
+}
 
 .area-info {
   position: fixed;

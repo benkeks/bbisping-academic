@@ -125,6 +125,13 @@ function bindFocusNavigation(selection, getKey, ignoreLinks = false) {
     });
 }
 
+// Links from `links: { <kind>: [ids] }` in products.yml, pointing from the referenced product to the declaring one.
+const productLinks = [
+{%- for p in site.data.products %}{% for group in p.links %}{% for from in group[1] %}
+  { kind: {{ group[0] | jsonify }}, from: {{ from | jsonify }}, to: {{ p.id | jsonify }} },
+{%- endfor %}{% endfor %}{% endfor %}
+];
+
 const areas = {{site.data.areas | jsonify }};
 const areaNums = new Map(areas.map((a, i) => [a.id, i]));
 const areaNames = areas.map(a => a.id);
@@ -146,6 +153,7 @@ const positionHandleSpread = positionsData.length > 0 ? Math.min(280, 84 + posit
 
 const products = d3.selectAll("div.product")
   .datum(function() { return {
+    id: this.id.slice("product-".length),
     date: new Date(this.dataset.date),
     year: parseInt(this.dataset.year, 10),
     area: this.dataset.area,
@@ -220,6 +228,75 @@ const path = svg.selectAll("path")
     .attr("id", (d,i) => "area-" + areas[i].id)
     .attr("fill", (d,i) => `url(#pattern-${areas[i].id})`);
 bindFocusNavigation(path, d => "area-" + d.key);
+
+// Arrows between linked products, drawn above the areas (after them, so the area selection above is unaffected).
+svg.select("defs").append("marker")
+  .attr("id", "link-arrowhead")
+  .attr("class", "link-arrowhead")
+  .attr("viewBox", "0 0 10 10")
+  .attr("refX", 9)
+  .attr("refY", 5)
+  .attr("markerWidth", 7)
+  .attr("markerHeight", 7)
+  .attr("markerUnits", "userSpaceOnUse")
+  .attr("orient", "auto")
+  .append("path")
+    .attr("d", "M0,0 L10,5 L0,10 z");
+
+const productsById = new Map(productsData.map(d => [d.id, d]));
+const linksData = productLinks
+  .map(l => ({ ...l, source: productsById.get(l.from), target: productsById.get(l.to) }))
+  .filter(l => l.source && l.target);
+const links = svg.append("g")
+  .attr("class", "product-links")
+  .selectAll("path")
+  .data(linksData)
+  .join("path")
+    .attr("class", d => "product-link link-" + d.kind)
+    .attr("marker-end", "url(#link-arrowhead)")
+    .attr("d", linkShape);
+
+const linksFrom = d3.group(linksData, l => l.source.id);
+const linksTo = d3.group(linksData, l => l.target.id);
+
+// All products transitively reachable from `start` along `adjacency` (excluding `start` unless on a cycle).
+function reachable(start, adjacency, next) {
+  const seen = new Set();
+  const todo = [start];
+  while (todo.length > 0) {
+    for (const l of adjacency.get(todo.pop()) || []) {
+      const id = next(l);
+      if (!seen.has(id)) { seen.add(id); todo.push(id); }
+    }
+  }
+  return seen;
+}
+
+let focussedProductId = null;
+let hoveredProductId = null;
+
+// Show links on the ancestor/descendant chains of the hovered (or else focussed) product,
+// and, dimmed, the further links touching those chains (non-recursively).
+function updateLinkHighlight() {
+  const active = hoveredProductId || focussedProductId;
+  if (!active) {
+    links.classed("link-primary", false).classed("link-secondary", false);
+    return;
+  }
+  const ancestors = reachable(active, linksTo, l => l.source.id);
+  const descendants = reachable(active, linksFrom, l => l.target.id);
+  const isPrimary = l =>
+    l.target.id === active || ancestors.has(l.target.id)
+    || l.source.id === active || descendants.has(l.source.id);
+  const inHierarchy = id => ancestors.has(id) || descendants.has(id);
+  links
+    .classed("link-primary", isPrimary)
+    .classed("link-secondary", l => !isPrimary(l) && (inHierarchy(l.source.id) || inHierarchy(l.target.id)));
+}
+
+products
+  .on("mouseenter", (e, d) => { hoveredProductId = d.id; updateLinkHighlight(); })
+  .on("mouseleave", () => { hoveredProductId = null; updateLinkHighlight(); });
 
 const yearMarks = d3.selectAll(".year-mark")
   .datum(function() { return {year: parseInt(this.dataset.year)}; });
@@ -333,6 +410,25 @@ function productLeft(d) {
     + pos * ((1 - yMix) * space0[1] + yMix * space1[1]));
 }
 
+// Center of a product's kind icon (relative to the pin's left/top) in SVG coordinates.
+function productAnchor(d) {
+  return [productLeft(d) + 4, yD(d.date) - 9];
+}
+
+// Slightly bent arrow between two product icons, trimmed so it does not cover them.
+function linkShape(l) {
+  const [x0, y0] = productAnchor(l.source);
+  const [x1, y1] = productAnchor(l.target);
+  const dx = x1 - x0, dy = y1 - y0;
+  const len = Math.hypot(dx, dy) || 1;
+  const trim = Math.min(12, len / 3);
+  const [ux, uy] = [dx / len, dy / len];
+  const bend = .15 * len;
+  return `M${x0 + ux * trim},${y0 + uy * trim}`
+    + `Q${(x0 + x1) / 2 - uy * bend},${(y0 + y1) / 2 + ux * bend}`
+    + ` ${x1 - ux * trim},${y1 - uy * trim}`;
+}
+
 function focusArea(areaName) {
   focus = areaName;
   areaInfos.classed("area-highlighted", a => a.id == areaName);
@@ -355,6 +451,11 @@ function focusArea(areaName) {
     .duration(400)
     .style("top", d => yD(d.date) + "px")
     .style("left", d => productLeft(d) + "px");
+  links
+    .classed("capped", l => l.source.year < capAtYear || l.target.year < capAtYear)
+    .transition()
+    .duration(400)
+    .attr("d", linkShape);
   layoutPositions();
   if (areaName) expandProduct(null, null);
 }
@@ -363,6 +464,8 @@ function expandProduct(event, product) {
   d3.select(expandedProduct).classed("expanded", false);
   d3.select(this).classed("expanded", true);
   expandedProduct = this;
+  focussedProductId = this ? d3.select(this).datum().id : null;
+  updateLinkHighlight();
   if (product) {
     focusPosition("");
     focusArea("");

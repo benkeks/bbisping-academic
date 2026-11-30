@@ -213,6 +213,8 @@
   tech: [reachability games, coinduction]
   tags: [coupled similarity, game characterization, highlight]
   area: weak-equivalences
+  links:
+    extends: [master18-coupledsim]
 - id: tacas19-coupledsim-artifact
   title: Isabelle/HOL proof and Apache Flink program for TACAS 2019 paper
   kind: artifact
@@ -304,8 +306,9 @@
   tags: [coupled-similarity, bachelor]
   tech: ["cpp", "mcrl2"]
   area: weak-equivalences
-- id: tool20-spectroscope
-  title: "Linear-time–Branching-time Spectroscope"
+- id: tool20-equivio
+  short_title: "equiv.io"
+  title: "equiv.io. The Linear-time–Branching-time Spectroscope"
   kind: tool
   url: https://equiv.io
   source: https://github.com/benkeks/equivalence-fiddle/
@@ -313,6 +316,8 @@
   tags: [equivalence-spectrum, game characterization, highlight]
   tech: [scala, javascript]
   area: equivalences
+  links:
+    accompanies: [tacas21-spectroscopy-game]
 - id: ba2020-mw
   title: "Ein Computerspiel zum Erlernen von Verhaltensäquivalenzen"
   short_title: "Spiel zu Verhaltensäquivalenzen"
@@ -386,6 +391,9 @@
   tags: [equivalence-spectrum, game characterization]
   tech: [scala, javascript]
   area: equivalences
+  links:
+    accompanies: [tacas21-spectroscopy-game]
+    extends: [tool20-equivio]
 - id: ba2021-jb
   title: "Statically analysing inter-process communication in Elixir programs"
   short_title: "Statically analysing Elixir programs"
@@ -575,6 +583,8 @@
   venue_url: https://lmcs.episciences.org/volume/view/id/657
   tags: [equivalence-spectrum, game-characterization, highlight]
   area: equivalences
+  links:
+    extends: [tacas21-spectroscopy-game]
 
 - id: pfygj2022-clave
   title: "Clave: Trap the Monsters!"
@@ -875,7 +885,7 @@
   tags: [contrasimilarity, game characterization, complexity, modal logics, highlight]
   area: weak-equivalences
   links:
-    continues: [expresssos21-contrasim-game]
+    extends: [expresssos21-contrasim-game]
 
 - id: expresssos24-energy-game-weak-spectrum-talk
   title: "One Energy Game for the Spectrum between Branching Bisimilarity and Weak Trace Semantics"
@@ -989,7 +999,7 @@
   tech: ["scala", "isabelle"]
   area: equivalences
   links:
-    accompanies: [sose24-modysy]
+    accompanies: [diss2025-generalize-eq-checking]
 
 - id: concur25-galois-energy-games
   title: "Galois Energy Games: To Solve All Kinds of Quantitative Reachability Problems"
@@ -1019,6 +1029,8 @@
   venue_url: https://p-acts.github.io/
   area: equivalences
   url: https://prezi.com/view/C6MxIUD0O8Ola41BCCwx/
+  links:
+    extends: [dcon25-equivalence-energy-games]
 - id: radical25-generalized-eq-checking-talk
   title: "Generalized Equivalence Checking of Concurrent Programs"
   short_title: "Generalized Equivalence Checking"
@@ -1149,6 +1161,7 @@
 
 - id: itch2026-tempus-fugit
   title: "Tempus fugit: A game about Linear Temporal Logic"
+  short_title: "Tempus fugit: A game about LTL"
   authors: [Benjamin Bisping, Tobias Loch, Mustafa Mohsen, Florian Eyert, Kejni Dema, Maximilian Lukas Stamm, Alessio Nicolo Perna, Malek El-Tannir]
   kind: game
   date: 2026-07
@@ -1159,6 +1172,8 @@
   tags: [game, temporal-logic]
   tech: [phaser, typescript]
   area: software-engineering
+  links:
+    extends: [wise19-modysy]
 - id: galop26-energy-generalized-eq-checking-talk
   title: "Energy Games for Generalized Equivalence Checking"
   short_title: "Energy Games for Equivalence Checking"
