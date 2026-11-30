@@ -32,6 +32,8 @@
   venue: SESE TU Berlin
   venue_url: https://www.sese.tu-berlin.de/
   area: functional-programming
+  links:
+    continues: [wise10-mpgi1]
 - id: sose12-mpgi2
   title: "Exercise: Data structures and algorithms in imperative programming"
   kind: course
@@ -40,6 +42,8 @@
   venue: RBO TU Berlin
   venue_url: https://www.robotics.tu-berlin.de/
   area: software-engineering
+  links:
+    continues: [sose11-mpgi2]
 - id: goethel12-tcsp2ta
   title: "Mechanical Verification of Parameterized Real-Time Systems"
   kind: contribution to work by
@@ -50,6 +54,8 @@
   venue: SESE TU Berlin
   venue_url: https://www.sese.tu-berlin.de/
   area: timed-systems
+  links:
+    accompanies: [pes11-tcsp2ta]
 - id: wise12-mpgi1
   title: "Exercise: Algorithmic and functional solution of discrete problems"
   kind: course
@@ -58,6 +64,8 @@
   venue: ÜBB TU Berlin
   venue_url: https://www.uebb.tu-berlin.de/
   area: functional-programming
+  links:
+    continues: [wise11-mpgi1]
 - id: sose13-mpgi2
   title: "Exercise: Data structures and algorithms in imperative programming"
   kind: course
@@ -66,6 +74,8 @@
   venue: CG TU Berlin
   venue_url: https://www.cg.tu-berlin.de/
   area: software-engineering
+  links:
+    continues: [sose12-mpgi2]
 - id: compiler13-sl2
   title: "SL2 Module System"
   kind: tool
@@ -86,6 +96,8 @@
   venue: SESE TU Berlin
   venue_url: https://www.sese.tu-berlin.de/
   area: functional-programming
+  links:
+    continues: [wise12-mpgi1]
 - id: kuefner13-distributed-algorithms
   title: Modeling and verification of distributed algorithms in theorem proving environments
   kind: contribution to work by
@@ -113,6 +125,8 @@
   kind: contribution to work by
   area: functional-programming
   tech: [scala, cfa]
+  links:
+    continues: [bachelor14-modlang-cfa]
 - id: afp16-flp
   title: A Constructive Proof for FLP
   kind: formalization
@@ -122,6 +136,8 @@
   date: 2016-05
   tech: [isabelle]
   area: distributed-algorithms
+  links:
+    accompanies: [itp16-flp]
 - id: soamed16-hdes
   title: "HDES Tool – Analyzing Higher-order Dynamic-causality Event Structures"
   kind: tool
@@ -131,6 +147,8 @@
   venue: DFG Graduiertenkolleg SOAMED
   venue_url: https://gepris.dfg.de/gepris/projekt/158230677
   area: causality
+  links:
+    accompanies: [karcher17-hdes]
 - id: itp16-flp
   title: Mechanical Verification of a Constructive Proof for FLP
   kind: paper
@@ -142,6 +160,8 @@
   date: 2016-08
   tech: [isabelle]
   area: distributed-algorithms
+  links:
+    continues: [kuefner13-distributed-algorithms]
 - id: dcon17-hdes
   title: "Tooltorial for HD-Event Structures"
   kind: talk
@@ -150,6 +170,8 @@
   venue: D-CON 2017, Paderborn
   venue_url: https://en.cs.uni-paderborn.de/sms/d-con
   area: causality
+  links:
+    accompanies: [soamed16-hdes]
 - id: karcher17-hdes
   title: "Event Structures with Higher-Order Dynamics"
   kind: contribution to work by
@@ -167,6 +189,8 @@
   venue: Depend Uni Saarland
   venue_url: https://depend.cs.uni-saarland.de/
   area: weak-equivalences
+  links:
+    accompanies: [master18-coupledsim]
 - id: dcon18-coupledsim
   title: "Computing Coupled Similarity – When Weak Bisimulation Is Too Strong"
   kind: talk
@@ -175,6 +199,8 @@
   venue: D-CON 2018, Darmstadt
   venue_url: https://www.es.tu-darmstadt.de/d-con-2018/program
   area: weak-equivalences
+  links:
+    accompanies: [master18-coupledsim]
 - id: master18-coupledsim
   title: Computing Coupled Similarity
   kind: master thesis
@@ -194,6 +220,8 @@
   tech: [scala, javascript]
   tags: [highlight]
   area: weak-equivalences
+  links:
+    accompanies: [master18-coupledsim]
 - id: wise18-modysy
   title: "Models of Dynamic Systems"
   kind: course
@@ -224,6 +252,8 @@
   tech: [isabelle, scala, apache-flink]
   tags: [coupled similarity]
   area: weak-equivalences
+  links:
+    accompanies: [tacas19-coupledsim]
 - id: tacas19-coupledsim-talk
   title: Computing Coupled Similarity
   kind: talk
@@ -234,6 +264,8 @@
   venue: "TACAS 2019, Prague"
   venue_url: https://conf.researchr.org/track/etaps-2019/tacas-2019-papers?date=Mon%208%20Apr%202019#program
   area: weak-equivalences
+  links:
+    accompanies: [tacas19-coupledsim]
 - id: sose19-modysy
   title: "Models of Dynamic Systems"
   kind: course
@@ -263,7 +295,7 @@
   area: software-engineering
   links:
     continues: [sose19-modysy]
-- id: dcon20-countercactuals
+- id: dcon20-counterfactuals
   title: Counterfactuals, Dispositions, and Hyperproperties
   kind: talk
   url: https://prezi.com/ncmy_agciacb/counterfactuals-dispositions-hyperproperties/
@@ -293,6 +325,9 @@
   tags: [coupled-similarity, bachelor]
   tech: [unity, csharp]
   area: weak-equivalences
+  links:
+    accompanies: [airvg20-coupledsim32years]
+    continues: [wise19-modysy]
 - id: ba2020-nl
   title: "Implementing Coupled Similarity as an automated checker for mCRL2"
   short_title: "Coupled Similarity as an automated checker for mCRL2"
@@ -306,6 +341,8 @@
   tags: [coupled-similarity, bachelor]
   tech: ["cpp", "mcrl2"]
   area: weak-equivalences
+  links:
+    continues: [tacas19-coupledsim]
 - id: tool20-equivio
   short_title: "equiv.io"
   title: "equiv.io. The Linear-time–Branching-time Spectroscope"
@@ -317,7 +354,7 @@
   tech: [scala, javascript]
   area: equivalences
   links:
-    accompanies: [tacas21-spectroscopy-game]
+    accompanies: [tacas21-spectroscopy-game, diss2025-generalize-eq-checking]
 - id: ba2020-mw
   title: "Ein Computerspiel zum Erlernen von Verhaltensäquivalenzen"
   short_title: "Spiel zu Verhaltensäquivalenzen"
@@ -329,6 +366,8 @@
   tags: [bachelor]
   tech: ["unity", "csharp"]
   area: equivalences
+  links:
+    continues: [ba2020-dp]
 - id: sose20-isalab
   title: "Introduction into interactive theorem proving (Isabelle-Lab)"
   kind: course
@@ -339,6 +378,8 @@
   venue: MTV TU Berlin
   tags: [isabelle]
   area: functional-programming
+  links:
+    continues: [sose19-isalab]
 - id: airvg20-coupledsim32years
   title: "Coupled Similarity: The First 32 Years"
   kind: article
@@ -349,6 +390,9 @@
   venue_url: https://link.springer.com/journal/236/volumes-and-issues/57-3
   tags: [coupled similarity, game characterization, axiomatization, highlight]
   area: weak-equivalences
+  links:
+    continues: [tacas19-coupledsim]
+    extends: [master18-coupledsim]
 - id: ba2020-jr
   title: "Visualising and Model Checking Counterfactuals"
   authors: Jannik Moritz Reichert
@@ -360,6 +404,8 @@
   tags: [counterfactuals, bachelor]
   tech: ["typsescript", "angular"]
   area: causality
+  links:
+    continues: [dcon20-counterfactuals]
 - id: wise20-modysy
   title: "Models of Dynamic Systems"
   kind: course
@@ -426,6 +472,8 @@
   venue_url: https://etaps.org/2021/tacas/tacas-programme
   tags: [equivalence-spectrum, game characterization]
   area: equivalences
+  links:
+    accompanies: [tacas21-spectroscopy-game]
 - id: sose21-modysy
   title: "Models of Dynamic Systems"
   kind: course
@@ -480,6 +528,8 @@
   venue_url: http://icetcs.ru.is/express-sos2021/
   tags: [contrasimilarity, game characterization, highlight]
   area: weak-equivalences
+  links:
+    extends: [ba2021-lm]
 
 - id: sose21-isalab
   title: "Introduction into interactive theorem proving (Isabelle-Lab)"
@@ -490,6 +540,8 @@
   venue: MTV TU Berlin
   tags: [isabelle]
   area: functional-programming
+  links:
+    continues: [sose20-isalab]
 
 - id: vtsa21-deciding-all-eqs
   title: "Let's decide all equivalences at once!"
@@ -502,6 +554,8 @@
   venue_url: https://resources.mpi-inf.mpg.de/departments/rg1/conferences/vtsa21/
   tags: [equivalence-spectrum, game characterization]
   area: equivalences
+  links:
+    accompanies: [tacas21-spectroscopy-game]
 
 - id: wise21-horror
   title: "The Software Horror Picture Show"
@@ -523,6 +577,8 @@
   tags: [equivalence-spectrum, computer-game, bachelor]
   tech: ["phaser", "typescript"]
   area: equivalences
+  links:
+    continues: [tacas21-spectroscopy-game]
 - id: ba2021-je
   title: "HML Synthesis of Distinguished Processes"
   authors: Johanna England
@@ -571,6 +627,8 @@
   tags: [equivalence-spectrum, bachelor]
   tech: ["react", "typescript"]
   area: equivalences
+  links:
+    continues: [tacas21-spectroscopy-game]
 
 - id: lmcs22-deciding-all-eqs
   title: "Deciding All Behavioral Equivalences at Once: A Game for Linear-Time–Branching-Time Spectroscopy"
@@ -610,6 +668,8 @@
   venue: MTV TU Berlin
   tags: [software-horror]
   area: software-engineering
+  links:
+    continues: [wise21-horror]
 
 - id: ba2022-za
   title: "Automatisierte Reduktion von reaktiver zu starker Bisimilarität"
@@ -624,6 +684,8 @@
   tags: [reactive bisimilarity, bachelor]
   tech: ["java", "mcrl2"]
   area: timed-systems
+  links:
+    continues: [ba2021-mp]
 - id: ba2022-ra
   title: "Simulation fehlertoleranter Konsensalgorithmen in Hash.ai"
   authors: Roy Adler
@@ -671,6 +733,8 @@
   tags: [counterfactuals, bachelor]
   tech: ["typescript", "phaser"]
   area: causality
+  links:
+    continues: [ba2020-jr, ba2020-dp]
 
 - id: cav23-process-eq-energygames
   title: "Process Equivalence Problems as Energy Games"
@@ -737,6 +801,7 @@
   tags: [equivalence-spectrum, game-characterization, energy-games]
   links:
     accompanies: [cav23-process-eq-energygames]
+    extends: [lfcs23-process-eq-talk]
   poster: /material/bisping_highlights23_spectroscopy.pdf
 
 - id: wise23-raw
@@ -760,7 +825,7 @@
   tech: [isabelle]
   tags: [coupled similarity, contrasimilarity, game-characterization]
   links:
-    accompanies: [master18-coupledsim, expresssos21-contrasim-game, iac2024-contrasim-characterizations]
+    accompanies: [master18-coupledsim, expresssos21-contrasim-game, iac2024-contrasim-characterizations, tacas19-coupledsim]
   area: weak-equivalences
 
 - id: ba2023-fo
@@ -790,6 +855,8 @@
   tags: [counterfactuals, temporal-logics, bachelor]
   tech: ["isabelle"]
   area: causality
+  links:
+    continues: [ba2020-jr]
 
 - id: sose24-modysy
   title: "Models of Dynamic Systems"
@@ -834,6 +901,8 @@
   venue_url: https://uol.de/informatik/formale-methoden/forschung/workshops/d-con-2024
   area: software-engineering
   url: https://miro.com/app/board/uXjVNsXAXjA=/
+  links:
+    accompanies: [web2022-prmtv]
 
 - id: ba2024-km
   title: "Measuring expressive power of HML formulas in Isabelle/HOL"
@@ -848,6 +917,8 @@
   tags: [hml, equivalence-spectrum, bachelor]
   tech: ["isabelle"]
   area: equivalences
+  links:
+    continues: [cav23-process-eq-energygames]
 - id: ba2024-gv
   title: "Accelerating Process Equivalence Energy Games using WebGPU"
   authors: Gabriel Vogel
@@ -861,6 +932,8 @@
   tags: [energy-games, equivalence-spectrum, bachelor]
   tech: ["webgpu", "rust"]
   area: equivalences
+  links:
+    continues: [cav23-process-eq-energygames]
 - id: ba2024-vs
   title: "Higher-Order Diadic µ-Calculus—An Efficient Framework for Checking Process Equivalences?"
   short_title: "Higher-Order Diadic µ-Calculus for Checking Process Equivalences"
@@ -940,6 +1013,8 @@
   tags: [contra-similarity, bachelor]
   tech: ["cpp", "mcrl2"]
   area: weak-equivalences
+  links:
+    continues: [ba2020-nl, iac2024-contrasim-characterizations]
 - id: ma2024-cl
   title: "A Formal Proof of Decidability of Multi-Weighted Declining Energy Games"
   short_title: "Decidability of Declining Energy Games"
@@ -954,6 +1029,8 @@
   tags: [games, energy-games, master]
   tech: ["isabelle"]
   area: functional-programming
+  links:
+    continues: [cav23-process-eq-energygames]
 
 - id: dcon25-equivalence-energy-games
   title: "Deciding All Behavioral Equivalences at Once through Energy Games"
@@ -965,6 +1042,8 @@
   venue_url: https://www.uni-augsburg.de/en/fakultaet/fai/informatik/prof/swtti/forschung/d-con-2025/
   area: equivalences
   url: https://prezi.com/view/uWuH4JhPY3ObarCNVmgH/
+  links:
+    extends: [iscas24-eq-games-talk]
 
 - id: sose25-modysy
   title: "Models of Dynamic Systems"
@@ -987,6 +1066,8 @@
   tags: [equivalence-spectrum, game-characterization, branching-bisimilarity, energy-games, highlight]
   tech: ["scala", "isabelle"]
   area: equivalences
+  links:
+    continues: [lmcs22-deciding-all-eqs, cav23-process-eq-energygames, concur25-galois-energy-games, iac2024-contrasim-characterizations, expresssos24-energy-game-weak-spectrum-paper]
 - id: disputation2025-generalize-eq-checking
   title: "Thesis Defense: Generalized Equivalence Checking of Concurrent Programs"
   kind: talk
@@ -1031,6 +1112,7 @@
   url: https://prezi.com/view/C6MxIUD0O8Ola41BCCwx/
   links:
     extends: [dcon25-equivalence-energy-games]
+    accompanies: [diss2025-generalize-eq-checking]
 - id: radical25-generalized-eq-checking-talk
   title: "Generalized Equivalence Checking of Concurrent Programs"
   short_title: "Generalized Equivalence Checking"
@@ -1041,6 +1123,9 @@
   venue_url: https://sites.google.com/site/radicalconcur/Home/program
   area: equivalences
   url: https://prezi.com/view/Va2PzuvOKOwouMjAqkk0/
+  links:
+    accompanies: [diss2025-generalize-eq-checking]
+    extends: [disputation2025-generalize-eq-checking]
 
 - id: ba2025-fw
   title: "User-Friendly Web Application for High-Performance Process Equivalence Checking"
@@ -1053,6 +1138,8 @@
   tags: [energy-games, equivalence-spectrum, bachelor]
   tech: ["javascript", "jupyter", "rust"]
   area: weak-equivalences
+  links:
+    continues: [ba2024-gv]
 - id: ba2025-el
   title: "Automating Legal Reasoning in Isabelle/HOL: An Embedding of Logics for Legal Dynamics"
   authors: Eric Lifante
@@ -1076,6 +1163,7 @@
   tags: [equivalence-spectrum, game-characterization]
   links:
     accompanies: [expresssos24-energy-game-weak-spectrum-paper, diss2025-generalize-eq-checking]
+    continues: [wise23-raw]
   area: weak-equivalences
 
 - id: tut2025-paradoxes-itps
@@ -1103,6 +1191,8 @@
   tech: ["phaser", "typescript"]
   tags: [energy-games, game-programming]
   area: software-engineering
+  links:
+    continues: [sose25-modysy]
 - id: gh26-anylzing-icore
   title: "CORE Rankings Collection and Visualization"
   kind: misc
@@ -1121,6 +1211,8 @@
   venue: D-CON 2026, Berlin
   venue_url: https://www.tu.berlin/en/mtv/research/events/d-con-2026
   area: distributed-algorithms
+  links:
+    accompanies: [gh2026-compareverif]
 - id: mics26-energy-games
   title: "Energy games—and how everything is a shortest-path problem"
   kind: talk
@@ -1129,7 +1221,7 @@
   venue: MICS Seminar, Centrale Supélec
   venue_url: https://openagenda.com/de/mics-agenda/events/mics-seminar-benjamin-bisping?cl=null
   links:
-    continues: [concur25-galois-energy-games]
+    accompanies: [concur25-galois-energy-games]
   tags: [energy-games, games, quantitative-games, galois-connections]
   tech: ["isabelle"]
   area: functional-programming
@@ -1144,6 +1236,8 @@
   area: equivalences
   url: https://miro.com/app/live-embed/uXjVGkZXs6o=/?embedMode=view_only_without_ui&moveToViewport=-5191%2C-5809%2C1359%2C1359&embedId=293563171657
   tags: [modal-logics, game-characterization, highlight, hennessy-milner-theorem, invited, tutorial]
+  links:
+    continues: [diss2025-generalize-eq-checking]
 
 - id: form26-energy-games
   title: "Energy games—and how program equivalence checking is a shortest-path problem"
@@ -1154,7 +1248,8 @@
   venue: FORM, SDU Odense
   venue_url: https://www.linkedin.com/posts/form-centre_this-week-we-had-the-pleasure-of-hosting-activity-7458772802804985856-cWCU/
   links:
-    continues: [concur25-galois-energy-games, diss2025-generalize-eq-checking]
+    accompanies: [concur25-galois-energy-games, diss2025-generalize-eq-checking]
+    extends: [mics26-energy-games]
   tags: [energy-games, games, quantitative-games, equivalence-spectrum, game-characterization]
   area: equivalences
   url: https://www.linkedin.com/posts/form-centre_this-week-we-had-the-pleasure-of-hosting-activity-7458772802804985856-cWCU/
@@ -1184,6 +1279,8 @@
   venue_url: https://galop-2026.lacl.fr/
   area: equivalences
   url: https://prezi.com/view/NdIwacrxF89WDP9jQ1jj/
+  links:
+    extends: [disputation2025-generalize-eq-checking]
 - id: perr26-energy-generalized-eq-checking-talk
   short_title: "Equivalence Checking as Abstract Interpretation"
   title: "Process Equivalence Checking as Abstract Interpretation"
@@ -1197,6 +1294,8 @@
   report: https://perr-workshop.github.io/2026/program/perr-final5.pdf
   tags: [equivalence-spectrum, abstract-interpretation, galois-connections]
   tech: ["lean"]
+  links:
+    continues: [diss2025-generalize-eq-checking]
 - id: teal26-tempus-fugit-talk
   title: "Talk: Tempus fugit: Anyone can understand temporal logic if they have to save the realm"
   short_title: "Talk: Tempus fugit"
@@ -1219,7 +1318,7 @@
   kind: tool
   url: https://github.com/benkeks/compareverif
   venue: SAMOVAR, Télécom SudParis, Institut Polytechnique de Paris
-  date: 2026-03-26
+  date: 2026-03
   pos_date: 2026-02
   area: distributed-algorithms
 - id: ma2026-nm
@@ -1233,6 +1332,8 @@
   tech: ["proverif", "uppaal"]
   url: https://github.com/NicolasMatei/master_thesis
   area: distributed-algorithms
+  links:
+    continues: [gh2026-compareverif]
 
 - id: iac2026-all-at-once-ii-silent-step
   title: "Deciding All Behavioral Equivalences at Once II: The Silent-Step Spectrum"
@@ -1247,4 +1348,5 @@
   tags: [equivalence-spectrum, modal-logics, branching-bisimilarity, game-characterizations, energy-games, highlight]
   area: weak-equivalences
   links:
-    continues: [expresssos24-energy-game-weak-spectrum-paper]
+    extends: [expresssos24-energy-game-weak-spectrum-paper]
+    continues: [lmcs22-deciding-all-eqs]
