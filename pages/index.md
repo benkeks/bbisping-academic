@@ -79,10 +79,8 @@ weight: 1
   {% assign products_by_area = y.items | group_by: "area" %}
   {% for a in site.data.areas %}
     {% assign prods = products_by_area | find: 'name', a.id %}
-    {% assign num_in_group = 0 %}
     {% for p in prods.items %}
-      {% include elements/product.html product=p num=num_in_group%}
-      {% assign num_in_group = num_in_group | plus: 1 %}
+      {% include elements/product.html product=p num=forloop.index0 %}
     {% endfor %}
   {% endfor %}
 {% endfor %}
@@ -96,9 +94,10 @@ weight: 1
 
 <script type="module">
 
-const width={{width}};
-const height={{height}};
-let capAtYear={{cap_at_year}};
+const width = {{width}};
+const height = {{height}};
+const initialCapYear = {{cap_at_year}};
+let capAtYear = initialCapYear;
 
 function parseYearMonth(value, endOfPeriod = false) {
   if (!value) return null;
@@ -108,8 +107,27 @@ function parseYearMonth(value, endOfPeriod = false) {
   return endOfPeriod ? new Date(year, month, 0) : new Date(year, month - 1, 1);
 }
 
+// Shared click/focus/keyboard wiring for focusable page elements.
+function bindFocusNavigation(selection, getKey, ignoreLinks = false) {
+  selection
+    .on("click", function (e, d) {
+      if (ignoreLinks && e.target.closest('a')) return;
+      navigateFocus(getKey.call(this, d), "click");
+    })
+    .on("focus", function (e, d) {
+      if (ignoreLinks && e.target.closest('a')) return;
+      navigateFocus(getKey.call(this, d), "focus");
+    })
+    .on("keydown", function (e, d) {
+      if (e.key !== "Enter" && e.key !== " ") return;
+      e.preventDefault();
+      navigateFocus(getKey.call(this, d), "keyboard");
+    });
+}
+
 const areas = {{site.data.areas | jsonify }};
-const areaNums = new Map(d3.map(d3.range(0, areas.length), (i => [areas[i].id, i])));
+const areaNums = new Map(areas.map((a, i) => [a.id, i]));
+const areaNames = areas.map(a => a.id);
 
 const areaInfos = d3.selectAll(".area-info")
   .datum(function() { return this.dataset; });
@@ -120,41 +138,23 @@ const positions = d3.selectAll(".cv-position")
     start: parseYearMonth(this.dataset.start),
     end: parseYearMonth(this.dataset.end, true),
     index: parseInt(this.dataset.index, 10)
-  }; })
-  .on("click", function (e) {
-    if (e.target.closest('a')) return;
-    navigateFocus(this.id, "click");
-  })
-  .on("focus", function (e) {
-    if (e.target.closest('a')) return;
-    navigateFocus(this.id, "focus");
-  })
-  .on("keydown", function (e) {
-    if (e.key === "Enter" || e.key === " ") {
-      e.preventDefault();
-      navigateFocus(this.id, "keyboard");
-    }
-  });
+  }; });
+bindFocusNavigation(positions, function () { return this.id; }, true);
+
 const positionsData = positions.data();
 const positionHandleSpread = positionsData.length > 0 ? Math.min(280, 84 + positionsData.length * 34) : 0;
 
 const products = d3.selectAll("div.product")
-  .on("click", function (e, d) { navigateFocus(this.id, "click"); })
-  .on("focus", function (e, d) { navigateFocus(this.id, "focus"); })
-  .on("keydown", function (e, d) {
-    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); navigateFocus(this.id, "keyboard"); }
-  });
+  .datum(function() { return {
+    date: new Date(this.dataset.date),
+    year: parseInt(this.dataset.year, 10),
+    area: this.dataset.area,
+    num: parseInt(this.dataset.num, 10)
+  }; });
+bindFocusNavigation(products, function () { return this.id; });
+products.selectAll("*")
+  .on("focus", function () { navigateFocus(this.closest('.product').id, "focus"); });
 
-const innerElements = products.selectAll("*")
-  .on("focus", function (e, d) { navigateFocus(this.closest('.product').id, "focus"); });
-
-// fetch data from dom
-products.datum(function() { return {
-  date: new Date(this.dataset.date),
-  year: parseInt(this.dataset.year),
-  area: this.dataset.area,
-  num: parseInt(this.dataset.num)
-}; });
 const productsData = products.data();
 
 const bounds = d3.extent(productsData, d => d.year);
@@ -162,20 +162,16 @@ const years = d3.range(bounds[0], bounds[1] + 2);
 
 const productsByYear = d3.group(productsData, d => d.year);
 
-const areaNames = d3.map(areas, a => a.id);
-
-const areaGraph = d3.map(
-  years,
-  y => {
-    const row = d3.rollup(productsByYear.get(y) || [], v => v.length, p => p.area);
-    row.forEach((v, k) => row.set(k, .2 + v ** .8));
-    row['year'] = y
-    return row;
-  });
+// One row per year: dampened product counts per area, feeding the stream graph.
+const areaGraph = years.map(y => {
+  const row = d3.rollup(productsByYear.get(y) || [], v => v.length, p => p.area);
+  row.forEach((v, k) => row.set(k, .2 + v ** .8));
+  row.year = y;
+  return row;
+});
 
 let focus = '';
 let expandedProduct = null;
-let expandedPosition = '';
 
 const stacking = d3.stack()
   .keys(areaNames)
@@ -198,12 +194,11 @@ const graphShapes = d3.area()
 
 const svg = d3.select("#research-history");
 
-// add backgrounds for areas
-svg.selectAll("def > pattern")
+// Background patterns for the areas (color plus watermark symbols).
+svg.select("defs").selectAll("pattern")
   .data(areas)
-  .enter()
-  .append("pattern")
-  .attr("id", d => "pattern-"+d.id)
+  .join("pattern")
+  .attr("id", d => "pattern-" + d.id)
   .attr("x", 0)
   .attr("y", 0)
   .attr("width", 200)
@@ -223,25 +218,19 @@ const path = svg.selectAll("path")
     .attr("d", graphShapes)
     .classed("area", true)
     .attr("id", (d,i) => "area-" + areas[i].id)
-    .attr("fill", (d,i) => `url(#pattern-${areas[i].id})`)
-    .on("click", (e,d) => navigateFocus("area-" + d.key, "click"))
-    .on("focus", (e,d) => navigateFocus("area-" + d.key, "focus"))
-    .on("keydown", (e,d) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); navigateFocus("area-" + d.key, "keyboard"); } });
+    .attr("fill", (d,i) => `url(#pattern-${areas[i].id})`);
+bindFocusNavigation(path, d => "area-" + d.key);
 
 const yearMarks = d3.selectAll(".year-mark")
   .datum(function() { return {year: parseInt(this.dataset.year)}; });
 
 d3.select("#show-times")
-  .on("click", (b) => {
-    if (capAtYear === 0) {
-      setCap({{cap_at_year}});
-    } else {
-      setCap(0);
-    }
+  .on("click", () => {
+    setCap(capAtYear === 0 ? initialCapYear : 0);
     focusArea("");
   });
 
-setCap({{cap_at_year}});
+setCap(initialCapYear);
 focusArea("");
 focusPosition("");
 focusByUrl();
@@ -270,18 +259,16 @@ function navigateFocus(key, source = "click") {
 }
 
 function focusByUrl() {
-  if (window.location.hash.startsWith('#area-')) {
-    const target = window.location.hash.substring(6);
+  const hash = window.location.hash;
+  if (hash.startsWith('#area-')) {
     focusPosition("");
-    focusArea(target);
-  } else if (window.location.hash.startsWith('#position-')) {
-    const target = window.location.hash.substring(10);
+    focusArea(hash.slice('#area-'.length));
+  } else if (hash.startsWith('#position-')) {
     expandProduct(null, null);
     focusArea("");
-    focusPosition(target);
-  } else if (window.location.hash.startsWith('#product-')) {
-    const target = window.location.hash;
-    d3.select(target).each(expandProduct);
+    focusPosition(hash.slice('#position-'.length));
+  } else if (hash.startsWith('#product-')) {
+    d3.select(hash).each(expandProduct);
     focusPosition("");
     focusArea("");
   } else {
@@ -291,7 +278,9 @@ function focusByUrl() {
 }
 
 function layoutPositions() {
-  const capStart = capAtYear === 0 ? new Date(bounds[0], 0, 1) : new Date(capAtYear, 0, 1);
+  const capStart = new Date(capAtYear === 0 ? bounds[0] : capAtYear, 0, 1);
+  const handlePitch = positionsData.length > 0 ? positionHandleSpread / positionsData.length : 0;
+  const svgHeight = parseFloat(svg.attr("height"));
 
   positions
     .classed("capped", d => (d.end || graphEndDate) < capStart)
@@ -300,9 +289,7 @@ function layoutPositions() {
     .each(function(d) {
       const visibleStart = d.start < capStart ? capStart : d.start;
       const startY = yD(visibleStart);
-      const handlePitch = positionHandleSpread / positionsData.length;
       const startX = 4 + d.index * handlePitch;
-      const svgHeight = parseFloat(svg.attr("height"));
       const clampedY = Math.min(startY, svgHeight - 12);
       const cardEl = this.querySelector(".cv-position-card");
       const cardHeight = cardEl ? cardEl.offsetHeight : 220;
@@ -324,10 +311,26 @@ function layoutPositions() {
 }
 
 function focusPosition(positionId) {
-  expandedPosition = positionId;
   positions
     .classed("expanded", d => d.id === positionId)
     .attr("aria-expanded", d => d.id === positionId ? "true" : "false");
+}
+
+// Horizontal product placement: spread products within their area's stream band,
+// interpolating between the band widths of adjacent years.
+function productLeft(d) {
+  const pos = (d.num % 4 + 1.0) / 5.0;
+  const yearStart = yD(new Date(d.year, 0, 1));
+  const yearProgress = Math.abs((yD(d.date) - yearStart) / (yD(new Date(d.year, 11, 31)) - yearStart));
+  const areaStack = currentStack[areaNums.get(d.area) || 0];
+  const space0 = areaStack[d.year - bounds[0]];
+  const space1 = yearProgress > .5
+    ? areaStack[Math.min(years.length - 1, d.year - bounds[0] + 1)]
+    : areaStack[Math.max(0, d.year - bounds[0] - 1)];
+  const yMix = Math.abs(yearProgress - .5);
+  return x(
+    (1.0 - pos) * ((1 - yMix) * space0[0] + yMix * space1[0])
+    + pos * ((1 - yMix) * space0[1] + yMix * space1[1]));
 }
 
 function focusArea(areaName) {
@@ -351,19 +354,7 @@ function focusArea(areaName) {
     .transition()
     .duration(400)
     .style("top", d => yD(d.date) + "px")
-    .style("left", d => {
-      const pos = (d.num % 4 + 1.0) / 5.0;
-      const yearStart = yD(new Date(d.year,0,1));
-      const yePr = Math.abs((yD(d.date) - yearStart) / (yD(new Date(d.year,11,31)) - yearStart));
-      const space0 = currentStack[areaNums.get(d.area) || 0][d.year - bounds[0]];
-      const space1 = yePr > .5
-        ? currentStack[areaNums.get(d.area) || 0][Math.min(years.length - 1, d.year - bounds[0] + 1)]
-        : currentStack[areaNums.get(d.area) || 0][Math.max(0, d.year - bounds[0] - 1)];
-      const yMix = Math.abs(yePr - .5);
-      return x(
-        (1.0 - pos) * ((1-yMix) * space0[0] + yMix * space1[0])
-        + pos * ((1-yMix) * space0[1] + yMix * space1[1])) + "px";
-    });
+    .style("left", d => productLeft(d) + "px");
   layoutPositions();
   if (areaName) expandProduct(null, null);
 }
@@ -380,7 +371,7 @@ function expandProduct(event, product) {
 
 function setCap(cap) {
   capAtYear = cap;
-  svg.attr("height", Math.min({{height}}, yD(new Date(capAtYear,0,1))+30));
+  svg.attr("height", Math.min(height, yD(new Date(capAtYear, 0, 1)) + 30));
   layoutPositions();
 }
 
