@@ -201,6 +201,7 @@ main.container {
   overflow: hidden;
   font-size: 0.9rem;
   padding-left: 25px;
+  transition: text-shadow .3s;
 }
 .product-pin.tagged-highlight {
   box-shadow: 0px 0px 10px white;
@@ -208,6 +209,12 @@ main.container {
 }
 [data-theme="dark"] .product-pin.tagged-highlight {
   color: black;
+}
+.product-pin.product-connected {
+  text-shadow: 0px 0px 4px white, 0px 0px 8px white;
+}
+[data-theme="dark"] .product-pin.product-connected {
+  text-shadow: 0px 0px 4px $dark, 0px 0px 8px $dark;
 }
 
 .tagged-wip > .product-kind-icon, .tagged-wip > .product-short-title {
@@ -366,8 +373,12 @@ main.container {
 #product-canvas .product-link.link-primary {
   opacity: 1;
 }
-#product-canvas .product-link.link-secondary {
+#product-canvas .product-link.link-secondary,
+#product-canvas .product-link.link-primary.link-far {
   opacity: .5;
+}
+#product-canvas .product-link.link-secondary.link-far {
+  opacity: .25;
 }
 #product-canvas .product-link.link-accompanies {
   stroke-dasharray: 4 4;

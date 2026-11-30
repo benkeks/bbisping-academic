@@ -259,17 +259,24 @@ const links = svg.append("g")
 const linksFrom = d3.group(linksData, l => l.source.id);
 const linksTo = d3.group(linksData, l => l.target.id);
 
-// All products transitively reachable from `start` along `adjacency` (excluding `start` unless on a cycle).
+// Shortest link distances of all products transitively reachable from `start` along `adjacency`.
 function reachable(start, adjacency, next) {
-  const seen = new Set();
-  const todo = [start];
-  while (todo.length > 0) {
-    for (const l of adjacency.get(todo.pop()) || []) {
-      const id = next(l);
-      if (!seen.has(id)) { seen.add(id); todo.push(id); }
+  const distances = new Map();
+  let frontier = [start];
+  for (let distance = 1; frontier.length > 0; distance++) {
+    const nextFrontier = [];
+    for (const id of frontier) {
+      for (const l of adjacency.get(id) || []) {
+        const nextId = next(l);
+        if (nextId !== start && !distances.has(nextId)) {
+          distances.set(nextId, distance);
+          nextFrontier.push(nextId);
+        }
+      }
     }
+    frontier = nextFrontier;
   }
-  return seen;
+  return distances;
 }
 
 let focussedProductId = null;
@@ -277,21 +284,28 @@ let hoveredProductId = null;
 
 // Show links on the ancestor/descendant chains of the hovered (or else focussed) product,
 // and, dimmed, the further links touching those chains (non-recursively).
+// Links more than two steps away from the active product are marked as far (weaker).
 function updateLinkHighlight() {
   const active = hoveredProductId || focussedProductId;
   if (!active) {
-    links.classed("link-primary", false).classed("link-secondary", false);
+    links.classed("link-primary", false).classed("link-secondary", false).classed("link-far", false);
+    products.classed("product-connected", false);
     return;
   }
   const ancestors = reachable(active, linksTo, l => l.source.id);
   const descendants = reachable(active, linksFrom, l => l.target.id);
+  const inHierarchy = id => ancestors.has(id) || descendants.has(id);
+  products.classed("product-connected", d => d.id !== active && inHierarchy(d.id));
   const isPrimary = l =>
     l.target.id === active || ancestors.has(l.target.id)
     || l.source.id === active || descendants.has(l.source.id);
-  const inHierarchy = id => ancestors.has(id) || descendants.has(id);
+  const productDistance = id => id === active ? 0
+    : Math.min(ancestors.get(id) ?? Infinity, descendants.get(id) ?? Infinity);
+  const linkDistance = l => Math.min(productDistance(l.source.id), productDistance(l.target.id)) + 1;
   links
     .classed("link-primary", isPrimary)
-    .classed("link-secondary", l => !isPrimary(l) && (inHierarchy(l.source.id) || inHierarchy(l.target.id)));
+    .classed("link-secondary", l => !isPrimary(l) && (inHierarchy(l.source.id) || inHierarchy(l.target.id)))
+    .classed("link-far", l => linkDistance(l) > 2);
 }
 
 products
