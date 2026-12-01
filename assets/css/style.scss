@@ -35,7 +35,7 @@ main.container {
   position: absolute;
   width: 0;
   height: 0;
-  z-index: 4;
+  z-index: 1;
   cursor: default;
   overflow: visible;
   pointer-events: none;
@@ -72,7 +72,7 @@ main.container {
   position: absolute;
   top: var(--cv-position-card-top, 2rem);
   left: var(--cv-position-card-left, 4.75rem);
-  width: min(22rem, 45vw);
+  width: min(25rem, 50vw);
   opacity: 0;
   pointer-events: none;
   transform: translateX(-.6rem);
@@ -84,7 +84,7 @@ main.container {
   border-radius: .75rem;
 }
 .cv-position.expanded {
-  z-index: 8;
+  z-index: 10;
 }
 .cv-position:hover .cv-position-handle,
 .cv-position.expanded .cv-position-handle,
@@ -202,6 +202,7 @@ main.container {
   font-size: 0.9rem;
   padding-left: 25px;
   transition: text-shadow .3s;
+  z-index: 9; /* above the affiliation cards (.cv-position) */
 }
 .product-pin.tagged-highlight {
   box-shadow: 0px 0px 10px white;
@@ -307,7 +308,7 @@ main.container {
   max-height: fit-content;
   transition: height 1s;
   overflow: visible;
-  z-index: 3;
+  z-index: 10;
 }
 .product-pin.expanded .product-kind-icon {
   font-size: 1.2rem;
@@ -385,6 +386,7 @@ main.container {
 }
 #product-canvas .product-link.link-extends {
   stroke-width: 3.5px;
+  stroke-dasharray: 0 6;
 }
 #product-canvas .product-link.capped {
   display: none;
