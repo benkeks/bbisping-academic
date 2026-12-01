@@ -1004,6 +1004,7 @@
   tags: [equivalence-spectrum, game-characterization, energy-games]
   links:
     accompanies: [cav23-process-eq-energygames]
+    extends: [highlights23-games-decide-all]
 
 - id: ba2024-tk
   title: "Implementierung eines Contrasimilarity-Checkers für mCRL2"
@@ -1068,10 +1069,10 @@
   url: https://generalized-equivalence-checking.equiv.io/
   source: https://github.com/benkeks/generalized-equivalence-checking
   tags: [equivalence-spectrum, game-characterization, branching-bisimilarity, energy-games, highlight]
-  tech: ["scala", "isabelle"]
+  tech: ["scala", "isabelle", "quarto"]
   area: equivalences
   links:
-    continues: [lmcs22-deciding-all-eqs, cav23-process-eq-energygames, concur25-galois-energy-games, iac2024-contrasim-characterizations, expresssos24-energy-game-weak-spectrum-paper]
+    continues: [lmcs22-deciding-all-eqs, cav23-process-eq-energygames, expresssos24-energy-game-weak-spectrum-paper]
 - id: disputation2025-generalize-eq-checking
   title: "Thesis Defense: Generalized Equivalence Checking of Concurrent Programs"
   kind: talk
@@ -1085,6 +1086,7 @@
   area: equivalences
   links:
     accompanies: [diss2025-generalize-eq-checking]
+    extends: [pacts25-equivalence-energy-games]
 
 - id: concur25-galois-energy-games
   title: "Galois Energy Games: To Solve All Kinds of Quantitative Reachability Problems"
@@ -1116,7 +1118,6 @@
   url: https://prezi.com/view/C6MxIUD0O8Ola41BCCwx/
   links:
     extends: [dcon25-equivalence-energy-games]
-    accompanies: [diss2025-generalize-eq-checking]
 - id: radical25-generalized-eq-checking-talk
   title: "Generalized Equivalence Checking of Concurrent Programs"
   short_title: "Generalized Equivalence Checking"
@@ -1128,7 +1129,6 @@
   area: equivalences
   url: https://prezi.com/view/Va2PzuvOKOwouMjAqkk0/
   links:
-    accompanies: [diss2025-generalize-eq-checking]
     extends: [disputation2025-generalize-eq-checking]
 
 - id: ba2025-fw
@@ -1255,8 +1255,8 @@
   venue: FORM, SDU Odense
   venue_url: https://www.linkedin.com/posts/form-centre_this-week-we-had-the-pleasure-of-hosting-activity-7458772802804985856-cWCU/
   links:
-    accompanies: [concur25-galois-energy-games, diss2025-generalize-eq-checking]
     extends: [mics26-energy-games]
+    continues: [radical25-generalized-eq-checking-talk]
   tags: [energy-games, games, quantitative-games, equivalence-spectrum, game-characterization]
   area: equivalences
   url: https://www.linkedin.com/posts/form-centre_this-week-we-had-the-pleasure-of-hosting-activity-7458772802804985856-cWCU/
@@ -1287,7 +1287,7 @@
   area: equivalences
   url: https://prezi.com/view/NdIwacrxF89WDP9jQ1jj/
   links:
-    extends: [disputation2025-generalize-eq-checking]
+    extends: [radical25-generalized-eq-checking-talk]
 - id: perr26-energy-generalized-eq-checking-talk
   short_title: "Equivalence Checking as Abstract Interpretation"
   title: "Process Equivalence Checking as Abstract Interpretation"

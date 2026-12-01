@@ -21,6 +21,7 @@
   organization: MICS, CentraleSupélec, Université Paris-Saclay
   organization_url: https://mics.centralesupelec.fr/
   location: Gif-sur-Yvette, France
+  description: "Teaching courses on automata, program semantics and compilation."
 - id: postdoc25orange
   title: "Postdoc in cyber security"
   short_title: "Postdoc @ IP Paris"
@@ -30,6 +31,7 @@
   organization: SAMOVAR, Télécom SudParis, Institut Polytechnique de Paris
   organization_url: https://www.telecom-sudparis.eu/
   location: Palaiseau, France
+  description: "Project with Orange to compare system security, with Natalia Kushik and Philipp Schlehuber-Caissier."
 - id: research18mtv
   title: "Research assistant in concurrency theory"
   short_title: "Research assistant @ TU Berlin"
@@ -39,4 +41,24 @@
   organization: MTV, Technische Universität Berlin
   organization_url: https://tu.berlin/mtv
   location: Berlin, Germany
-  description: "Conducting research on the semantics and security of distributed systems."
+  description: "Conducting research on the semantics and security of protocols distributed systems in Uwe Nestmann's group."
+- id: student15mtv
+  title: "Student research assistant in concurrency theory"
+  short_title: "Student researcher @ TU Berlin"
+  kind: position
+  start: 2015-12
+  end: 2018-02
+  organization: MTV, Technische Universität Berlin
+  organization_url: https://tu.berlin/mtv
+  location: Berlin, Germany
+  description: "Developing tools for analyzing event structures within SOAMED graduate school."
+- id: student10pes
+  title: "Student research and teaching assistant for software engineering"
+  short_title: "Student teacher/researcher @ TU Berlin"
+  kind: position
+  start: 2010-08
+  end: 2014-04
+  organization: PES, Technische Universität Berlin
+  organization_url: https://tu.berlin/sese
+  location: Berlin, Germany
+  description: "Teaching computer science bachelor courses and implementing software verification tools within VATES project."
